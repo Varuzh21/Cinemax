@@ -8,6 +8,10 @@ import {
 	saveTokens,
 } from '@/shared/api';
 
+import {
+	type CurrentUser,
+	currentUserSchema,
+} from '../schema/current-user.schema';
 import type { SignInValues } from '../schema/sign-in.schema';
 
 const api = create({
@@ -66,4 +70,12 @@ export async function login(credentials: SignInValues): Promise<AuthTokens> {
 	const { data } = await api.post<unknown>('/auth/login', credentials);
 
 	return authTokensSchema.parse(data);
+}
+
+export async function getCurrentUser(
+	signal: AbortSignal,
+): Promise<CurrentUser> {
+	const { data } = await api.get<unknown>('/auth/me', { signal });
+
+	return currentUserSchema.parse(data);
 }

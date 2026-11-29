@@ -3,9 +3,9 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { FONT_FAMILY } from '@/shared/config/fonts';
 import { Colors, FontWeights } from '@/shared/config/theme';
+import { Pagination } from '@/shared/ui/pagination';
 
 import { CardNextButton } from './card-next-button';
-import { CardPagination } from './card-pagination';
 
 type CardProps = PropsWithChildren<{
 	step: number;
@@ -22,7 +22,7 @@ function CardRoot({ step, count, onNext, children }: CardProps) {
 			<View style={styles.header}>{children}</View>
 
 			<View style={styles.footer}>
-				<CardPagination count={count} activeIndex={step} />
+				<Pagination count={count} activeIndex={step} />
 				<CardNextButton
 					progress={progress}
 					accessibilityLabel={isLastStep ? 'Get started' : 'Next'}

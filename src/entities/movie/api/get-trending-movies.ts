@@ -3,7 +3,7 @@ import {
 	type MoviePage,
 	moviePageSchema,
 	type TrendingTimeWindow,
-} from '../model/movie';
+} from '../schema/movie';
 
 export async function getTrendingMovies(
 	timeWindow: TrendingTimeWindow,

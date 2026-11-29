@@ -1,10 +1,14 @@
 import { queryOptions } from '@tanstack/react-query';
-import type { TrendingTimeWindow } from '../model/movie';
+
+import type { TrendingTimeWindow } from '../schema/movie';
+import { getMovieGenres } from './get-movie-genres';
 import { getNowPlayingMovies } from './get-now-playing-movies';
+import { getPopularMovies } from './get-popular-movies';
 import { getTrendingMovies } from './get-trending-movies';
 
 const FIRST_PAGE = 1;
 const MOVIE_LIST_STALE_TIME_MS = 10 * 60 * 1000;
+const GENRES_STALE_TIME_MS = 24 * 60 * 60 * 1000;
 
 export const movieKeys = {
 	all: ['movies'],
@@ -14,6 +18,8 @@ export const movieKeys = {
 		'trending',
 		timeWindow,
 	],
+	popular: (genreId: number | null) => ['movies', 'popular', genreId ?? 'all'],
+	genres: () => ['movies', 'genres'],
 };
 
 export function nowPlayingMoviesQuery(page = FIRST_PAGE) {
@@ -29,5 +35,21 @@ export function trendingMoviesQuery(timeWindow: TrendingTimeWindow = 'day') {
 		queryKey: movieKeys.trending(timeWindow),
 		queryFn: ({ signal }) => getTrendingMovies(timeWindow, signal),
 		staleTime: MOVIE_LIST_STALE_TIME_MS,
+	});
+}
+
+export function popularMoviesQuery(genreId: number | null) {
+	return queryOptions({
+		queryKey: movieKeys.popular(genreId),
+		queryFn: ({ signal }) => getPopularMovies(genreId, signal),
+		staleTime: MOVIE_LIST_STALE_TIME_MS,
+	});
+}
+
+export function movieGenresQuery() {
+	return queryOptions({
+		queryKey: movieKeys.genres(),
+		queryFn: ({ signal }) => getMovieGenres(signal),
+		staleTime: GENRES_STALE_TIME_MS,
 	});
 }

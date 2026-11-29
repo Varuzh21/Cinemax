@@ -4,12 +4,12 @@ import { Colors } from '@/shared/config/theme';
 
 const INACTIVE_DOT_OPACITY = 0.32;
 
-type CardPaginationProps = {
+type PaginationProps = {
 	count: number;
 	activeIndex: number;
 };
 
-export function CardPagination({ count, activeIndex }: CardPaginationProps) {
+export function Pagination({ count, activeIndex }: PaginationProps) {
 	const dotIndexes = Array.from({ length: count }, (_, index) => index);
 
 	return (

@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Only `id` and `title` are strict: one incomplete movie must not fail the
-// whole page, and TMDB's docs do not say which fields can be empty.
 export const movieSchema = z
 	.object({
 		id: z.number(),

@@ -1,5 +1,5 @@
 import { api } from '@/shared/api';
-import { type MoviePage, moviePageSchema } from '../model/movie';
+import { type MoviePage, moviePageSchema } from '../schema/movie';
 
 export async function getNowPlayingMovies(
 	page: number,
