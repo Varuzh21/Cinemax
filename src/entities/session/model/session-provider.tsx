@@ -3,9 +3,15 @@ import {
 	type PropsWithChildren,
 	useCallback,
 	useMemo,
+	useState,
 } from 'react';
 
-import { type AuthTokens, saveTokens } from '@/shared/api';
+import {
+	type AuthTokens,
+	clearTokens,
+	getAccessTokenSync,
+	saveTokens,
+} from '@/shared/api';
 
 type SessionContextValue = {
 	isSignedIn: boolean;
@@ -16,17 +22,23 @@ type SessionContextValue = {
 export const SessionContext = createContext<SessionContextValue | null>(null);
 
 export function SessionProvider({ children }: PropsWithChildren) {
-	const isSignedIn = false;
+	const [isSignedIn, setIsSignedIn] = useState(
+		() => getAccessTokenSync() !== null,
+	);
 
 	const signIn = useCallback(async (tokens: AuthTokens) => {
 		await saveTokens(tokens);
+		setIsSignedIn(true);
 	}, []);
 
-	const signOut = useCallback(async () => {}, []);
+	const signOut = useCallback(async () => {
+		await clearTokens();
+		setIsSignedIn(false);
+	}, []);
 
 	const value = useMemo<SessionContextValue>(
-		() => ({ signIn, signOut, isSignedIn }),
-		[signIn, signOut],
+		() => ({ isSignedIn, signIn, signOut }),
+		[isSignedIn, signIn, signOut],
 	);
 
 	return <SessionContext value={value}>{children}</SessionContext>;

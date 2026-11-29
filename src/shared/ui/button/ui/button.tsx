@@ -1,4 +1,5 @@
 import {
+	ActivityIndicator,
 	Pressable,
 	type PressableProps,
 	type StyleProp,
@@ -13,26 +14,43 @@ import { Colors, FontWeights } from '@/shared/config/theme';
 const PRESSED_OPACITY = 0.7;
 const DISABLED_OPACITY = 0.5;
 
-interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
+interface ButtonProps
+	extends Omit<PressableProps, 'children' | 'style' | 'onPress'> {
 	title: string;
 	style?: StyleProp<ViewStyle>;
+	onPress?: () => void;
+	isLoading?: boolean;
 }
 
-export function Button({ title, style, disabled, ...props }: ButtonProps) {
+export function Button({
+	title,
+	style,
+	disabled,
+	isLoading = false,
+	...props
+}: ButtonProps) {
+	const isDisabled = !!disabled;
+	const isInteractionBlocked = isDisabled || isLoading;
+
 	return (
 		<Pressable
 			accessibilityRole='button'
-			accessibilityState={{ disabled: !!disabled }}
-			disabled={disabled}
+			accessibilityLabel={title}
+			accessibilityState={{ disabled: isInteractionBlocked, busy: isLoading }}
+			disabled={isInteractionBlocked}
 			style={({ pressed }) => [
 				styles.container,
 				pressed && styles.pressed,
-				disabled && styles.disabled,
+				isDisabled && styles.disabled,
 				style,
 			]}
 			{...props}
 		>
-			<Text style={styles.title}>{title}</Text>
+			{isLoading ? (
+				<ActivityIndicator color={Colors.text.white} />
+			) : (
+				<Text style={styles.title}>{title}</Text>
+			)}
 		</Pressable>
 	);
 }

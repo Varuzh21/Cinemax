@@ -17,7 +17,7 @@ import { SocialButton } from './social-button';
 
 export function Welcome() {
 	return (
-		<ThemedView style={styles.screen}>
+		<ThemedView>
 			<Wrapper style={styles.content}>
 				<View style={styles.header}>
 					<CinemaxLogo />
@@ -72,9 +72,6 @@ export function Welcome() {
 }
 
 const styles = StyleSheet.create({
-	screen: {
-		backgroundColor: Colors.text.black,
-	},
 	content: {
 		flex: 1,
 		justifyContent: 'center',

@@ -14,6 +14,6 @@ export function ThemedView({ style, ...props }: SafeAreaViewProps) {
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		backgroundColor: Colors.primary.dark,
+		backgroundColor: Colors.text.black,
 	},
 });
