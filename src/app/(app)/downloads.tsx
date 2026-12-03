@@ -1,1 +1,5 @@
-export { DownloadsScreen as default } from '@/screens/downloads';
+import { DownloadsScreen } from '@/screens/downloads';
+
+export default function Downloads() {
+	return <DownloadsScreen />;
+}

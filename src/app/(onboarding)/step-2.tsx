@@ -1,1 +1,5 @@
-export { AdFreeScreen as default } from '@/screens/onboarding';
+import { AdFreeScreen } from '@/screens/onboarding';
+
+export default function AdFree() {
+	return <AdFreeScreen />;
+}
