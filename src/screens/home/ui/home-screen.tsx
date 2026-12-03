@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/shared/ui/screen';
+import { Section } from '@/shared/ui/section';
 
 import { Categories } from './categories';
 import { FeaturedCarousel } from './featured-carousel';
 import { HomeHeader } from './home-header';
 import { PopularMovies } from './popular-movies';
 import { SearchBar } from './search-bar';
-import { SectionHeader } from './section-header';
 
 export function HomeScreen() {
 	const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);
@@ -26,18 +26,16 @@ export function HomeScreen() {
 
 				<FeaturedCarousel />
 
-				<View style={styles.section}>
-					<SectionHeader title='Categories' />
+				<Section title='Categories'>
 					<Categories
 						selectedGenreId={selectedGenreId}
 						onSelect={setSelectedGenreId}
 					/>
-				</View>
+				</Section>
 
-				<View style={styles.section}>
-					<SectionHeader title='Most popular' actionLabel='See All' />
+				<Section title='Most popular' actionLabel='See All'>
 					<PopularMovies genreId={selectedGenreId} />
-				</View>
+				</Section>
 			</ScrollView>
 		</Screen>
 	);
