@@ -1,10 +1,10 @@
 import { useMMKVBoolean } from 'react-native-mmkv';
 
-import { storage } from '@/shared/lib/storage';
+import { appStorage } from '@/shared/lib/app-storage';
 import { ONBOARDING_COMPLETED_KEY } from './onboarding-storage';
 
 export function useIsOnboarded() {
-	const [isOnboarded] = useMMKVBoolean(ONBOARDING_COMPLETED_KEY, storage);
+	const [isOnboarded] = useMMKVBoolean(ONBOARDING_COMPLETED_KEY, appStorage);
 
 	return isOnboarded ?? false;
 }

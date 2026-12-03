@@ -6,7 +6,7 @@ import {
 	getAccessToken,
 	getRefreshToken,
 	saveTokens,
-} from '@/shared/api';
+} from '@/shared/lib/auth-tokens';
 
 import {
 	type CurrentUser,
