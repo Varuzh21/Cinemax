@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { ThemedView } from '@/shared/ui/themed-view';
+import { Screen } from '@/shared/ui/screen';
 
 import { Categories } from './categories';
 import { FeaturedCarousel } from './featured-carousel';
@@ -14,7 +14,7 @@ export function HomeScreen() {
 	const [selectedGenreId, setSelectedGenreId] = useState<number | null>(null);
 
 	return (
-		<ThemedView edges={['top']}>
+		<Screen edges={['top']}>
 			<ScrollView
 				contentContainerStyle={styles.content}
 				showsVerticalScrollIndicator={false}
@@ -39,7 +39,7 @@ export function HomeScreen() {
 					<PopularMovies genreId={selectedGenreId} />
 				</View>
 			</ScrollView>
-		</ThemedView>
+		</Screen>
 	);
 }
 

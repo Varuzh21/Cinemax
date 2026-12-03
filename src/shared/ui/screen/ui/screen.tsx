@@ -7,7 +7,7 @@ import {
 
 import { colors } from '@/shared/theme';
 
-export function ThemedView({ style, ...props }: SafeAreaViewProps) {
+export function Screen({ style, ...props }: SafeAreaViewProps) {
 	return <SafeAreaView style={[styles.container, style]} {...props} />;
 }
 

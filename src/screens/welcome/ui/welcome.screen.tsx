@@ -9,13 +9,13 @@ import {
 } from '@/shared/icon';
 import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
-import { ThemedView } from '@/shared/ui/themed-view';
+import { Screen } from '@/shared/ui/screen';
 import { Wrapper } from '@/shared/ui/wrapper';
 import { SocialButton } from './social-button';
 
 export function WelcomeScreen() {
 	return (
-		<ThemedView>
+		<Screen>
 			<Wrapper style={styles.content}>
 				<View style={styles.header}>
 					<CinemaxLogo />
@@ -65,7 +65,7 @@ export function WelcomeScreen() {
 					</View>
 				</View>
 			</Wrapper>
-		</ThemedView>
+		</Screen>
 	);
 }
 

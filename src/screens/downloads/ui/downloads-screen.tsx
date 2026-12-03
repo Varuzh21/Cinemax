@@ -1,13 +1,13 @@
 import { StyleSheet, Text } from 'react-native';
 
 import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
-import { ThemedView } from '@/shared/ui/themed-view';
+import { Screen } from '@/shared/ui/screen';
 
 export function DownloadsScreen() {
 	return (
-		<ThemedView style={styles.container}>
+		<Screen style={styles.container}>
 			<Text style={styles.title}>Downloads</Text>
-		</ThemedView>
+		</Screen>
 	);
 }
 

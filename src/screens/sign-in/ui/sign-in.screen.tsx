@@ -3,13 +3,13 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SignInForm } from '@/features/auth';
 import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { KeyboardScrollView } from '@/shared/ui/keyboard-scroll-view';
-import { ThemedView } from '@/shared/ui/themed-view';
+import { Screen } from '@/shared/ui/screen';
 import { Wrapper } from '@/shared/ui/wrapper';
 import { SignInHeader } from './sign-in-header';
 
 export function SignInScreen() {
 	return (
-		<ThemedView>
+		<Screen>
 			<KeyboardScrollView>
 				<Wrapper style={styles.content}>
 					<SignInHeader title='Login' />
@@ -26,7 +26,7 @@ export function SignInScreen() {
 					</View>
 				</Wrapper>
 			</KeyboardScrollView>
-		</ThemedView>
+		</Screen>
 	);
 }
 
