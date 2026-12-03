@@ -1,1 +1,5 @@
-export { StreamingScreen as default } from '@/screens/onboarding';
+import { StreamingScreen } from '@/screens/onboarding';
+
+export default function Streaming() {
+	return <StreamingScreen />;
+}

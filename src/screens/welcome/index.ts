@@ -1,1 +1,1 @@
-export { Welcome } from './ui/welcome';
+export { WelcomeScreen } from './ui/welcome.screen';
