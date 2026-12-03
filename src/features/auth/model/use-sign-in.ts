@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 
 import { useSession } from '@/entities/session';
 
-import { login } from '../api';
+import { login } from '@/features/auth/api/login';
 import { getErrorMessage } from '../lib/get-error-message';
 
 export function useSignIn() {
