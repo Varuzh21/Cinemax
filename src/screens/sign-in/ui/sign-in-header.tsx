@@ -1,9 +1,8 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
 import { ChevronLeft } from '@/shared/icon';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 
 const BACK_BUTTON_SIZE = 32;
 const BACK_ICON_SIZE = 24;
@@ -44,16 +43,16 @@ const styles = StyleSheet.create({
 		borderRadius: 12,
 		alignItems: 'center',
 		justifyContent: 'center',
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 	pressed: {
 		opacity: PRESSED_OPACITY,
 	},
 	title: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 16,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	spacer: {
 		width: BACK_BUTTON_SIZE,

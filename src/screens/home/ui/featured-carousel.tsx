@@ -9,10 +9,8 @@ import {
 import { Carousel } from 'react-native-reanimated-carousel';
 
 import { useNowPlayingMovies } from '@/entities/movie';
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { Pagination } from '@/shared/ui/pagination';
-
 import { FeaturedCard } from './featured-card';
 
 const FEATURED_COUNT = 3;
@@ -36,7 +34,7 @@ export function FeaturedCarousel() {
 	if (isPending) {
 		return (
 			<View style={[styles.placeholder, { height: cardHeight }]}>
-				<ActivityIndicator color={Colors.primary.blue} />
+				<ActivityIndicator color={colors.blueAccent} />
 			</View>
 		);
 	}
@@ -94,12 +92,12 @@ const styles = StyleSheet.create({
 		justifyContent: 'center',
 		marginHorizontal: SIDE_INSET,
 		borderRadius: 16,
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 	message: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 14,
-		color: Colors.text.grey,
+		color: colors.gray,
 	},
 });

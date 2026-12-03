@@ -2,8 +2,7 @@ import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 
 const ICON_SIZE = 24;
 const BAR_VERTICAL_PADDING = 12;
@@ -24,7 +23,7 @@ export function TabBar({
 				const { options } = descriptors[route.key];
 				const isFocused = index === state.index;
 				const label = options.title ?? route.name;
-				const color = isFocused ? Colors.primary.blue : Colors.text.grey;
+				const color = isFocused ? colors.blueAccent : colors.gray;
 
 				function handlePress() {
 					const event = emitter.emit({
@@ -67,7 +66,7 @@ const styles = StyleSheet.create({
 		justifyContent: 'space-around',
 		paddingTop: BAR_VERTICAL_PADDING,
 		paddingHorizontal: 24,
-		backgroundColor: Colors.text.black,
+		backgroundColor: colors.black,
 	},
 	tab: {
 		flexDirection: 'row',
@@ -79,12 +78,12 @@ const styles = StyleSheet.create({
 	},
 	focusedTab: {
 		paddingHorizontal: 16,
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 	label: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 12,
-		color: Colors.primary.blue,
+		color: colors.blueAccent,
 	},
 });

@@ -1,8 +1,7 @@
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
 import { Search, Sliders } from '@/shared/icon';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 
 const ICON_SIZE = 16;
 const BAR_HEIGHT = 41;
@@ -14,13 +13,13 @@ export function SearchBar() {
 			<TextInput
 				accessibilityLabel='Search a title'
 				placeholder='Search a title..'
-				placeholderTextColor={Colors.text.grey}
+				placeholderTextColor={colors.gray}
 				returnKeyType='search'
 				style={styles.input}
 			/>
 			<View style={styles.divider} />
 			<Pressable accessibilityRole='button' accessibilityLabel='Filters'>
-				<Sliders size={ICON_SIZE} color={Colors.text.white} />
+				<Sliders size={ICON_SIZE} color={colors.white} />
 			</Pressable>
 		</View>
 	);
@@ -35,19 +34,19 @@ const styles = StyleSheet.create({
 		marginHorizontal: 24,
 		paddingHorizontal: 16,
 		borderRadius: BAR_HEIGHT / 2,
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 	input: {
 		flex: 1,
 		height: '100%',
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 14,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	divider: {
 		width: 1,
 		height: 16,
-		backgroundColor: Colors.text.dark_grey,
+		backgroundColor: colors.darkGrey,
 	},
 });

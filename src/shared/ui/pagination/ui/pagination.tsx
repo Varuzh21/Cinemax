@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
 
 const INACTIVE_DOT_OPACITY = 0.32;
 
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
 		width: 10,
 		height: 10,
 		borderRadius: 5,
-		backgroundColor: Colors.primary.blue,
+		backgroundColor: colors.blueAccent,
 		opacity: INACTIVE_DOT_OPACITY,
 	},
 	activeDot: {

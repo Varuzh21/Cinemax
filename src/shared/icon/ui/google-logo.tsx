@@ -1,13 +1,9 @@
 import Svg, { Path } from 'react-native-svg';
+import type { IconProps } from './types';
 
 const DEFAULT_SIZE = 24;
 
-type GoogleLogoProps = {
-	size?: number;
-};
-
-// Brand colors are part of the logo, so there is no color prop.
-export function GoogleLogo({ size = DEFAULT_SIZE }: GoogleLogoProps) {
+export function GoogleLogo({ size = DEFAULT_SIZE }: IconProps) {
 	return (
 		<Svg width={size} height={size} viewBox='0 0 24 24' fill='none'>
 			<Path

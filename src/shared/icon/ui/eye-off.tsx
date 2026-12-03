@@ -1,20 +1,14 @@
-import type { ColorValue } from 'react-native';
 import Svg, { Line, Path } from 'react-native-svg';
-
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
+import type { IconProps } from './types';
 
 const DEFAULT_SIZE = 24;
 const STROKE_WIDTH = 2;
 
-type EyeOffProps = {
-	size?: number;
-	color?: ColorValue;
-};
-
 export function EyeOff({
 	size = DEFAULT_SIZE,
-	color = Colors.text.grey,
-}: EyeOffProps) {
+	color = colors.gray,
+}: IconProps) {
 	return (
 		<Svg
 			width={size}

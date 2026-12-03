@@ -1,20 +1,14 @@
-import type { ColorValue } from 'react-native';
 import Svg, { Polyline } from 'react-native-svg';
-
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
+import type { IconProps } from './types';
 
 const DEFAULT_SIZE = 24;
 const STROKE_WIDTH = 2;
 
-type ChevronRightIconProps = {
-	size?: number;
-	color?: ColorValue;
-};
-
 export function ChevronRight({
 	size = DEFAULT_SIZE,
-	color = Colors.text.white,
-}: ChevronRightIconProps) {
+	color = colors.white,
+}: IconProps) {
 	return (
 		<Svg width={size} height={size} viewBox='0 0 24 24'>
 			<Polyline

@@ -2,9 +2,8 @@ import { BlurTargetView, BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 import { type ComponentRef, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
 import { Star } from '@/shared/icon';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { getImageUrl } from '../lib/get-image-url';
 import type { Movie } from '../schema/movie';
 
@@ -42,7 +41,7 @@ export function MoviePosterCard({ movie, genreName }: MoviePosterCardProps) {
 				tint='systemUltraThinMaterialDark'
 				style={styles.badge}
 			>
-				<Star size={STAR_SIZE} color={Colors.secondary.orange} />
+				<Star size={STAR_SIZE} color={colors.orange} />
 				<Text style={styles.rating}>{movie.voteAverage.toFixed(1)}</Text>
 			</BlurView>
 
@@ -61,7 +60,7 @@ const styles = StyleSheet.create({
 		width: CARD_WIDTH,
 		overflow: 'hidden',
 		borderRadius: 12,
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 	poster: {
 		width: CARD_WIDTH,
@@ -82,9 +81,9 @@ const styles = StyleSheet.create({
 	},
 	rating: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 12,
-		color: Colors.secondary.orange,
+		color: colors.orange,
 	},
 	info: {
 		gap: 4,
@@ -92,14 +91,14 @@ const styles = StyleSheet.create({
 	},
 	title: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 14,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	genre: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 10,
-		color: Colors.text.grey,
+		color: colors.gray,
 	},
 });

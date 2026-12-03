@@ -3,7 +3,7 @@ import type { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
 import { Wrapper } from '@/shared/ui/wrapper';
 
 type OnboardingLayoutProps = PropsWithChildren<{
@@ -46,7 +46,7 @@ export function OnboardingLayout({
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		backgroundColor: Colors.primary.dark,
+		backgroundColor: colors.black,
 	},
 	safeArea: {
 		flex: 1,

@@ -2,8 +2,7 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { getImageUrl, type Movie } from '@/entities/movie';
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 
 const CARD_OVERLAY = 'rgba(0, 0, 0, 0.3)';
 
@@ -52,7 +51,7 @@ const styles = StyleSheet.create({
 	card: {
 		overflow: 'hidden',
 		borderRadius: 16,
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 	overlay: {
 		flex: 1,
@@ -63,14 +62,14 @@ const styles = StyleSheet.create({
 	},
 	title: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 16,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	date: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 12,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 });

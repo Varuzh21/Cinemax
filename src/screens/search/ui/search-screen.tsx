@@ -1,10 +1,8 @@
 import { StyleSheet, Text } from 'react-native';
 
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { ThemedView } from '@/shared/ui/themed-view';
 
-// Placeholder until this tab is designed.
 export function SearchScreen() {
 	return (
 		<ThemedView style={styles.container}>
@@ -20,8 +18,8 @@ const styles = StyleSheet.create({
 	},
 	title: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 16,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 });

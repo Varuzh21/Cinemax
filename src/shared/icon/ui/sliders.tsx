@@ -1,19 +1,13 @@
-import type { ColorValue } from 'react-native';
 import Svg, { Circle, Line } from 'react-native-svg';
-
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
+import type { IconProps } from './types.ts';
 
 const DEFAULT_SIZE = 24;
 
-type SlidersProps = {
-	size?: number;
-	color?: ColorValue;
-};
-
 export function Sliders({
 	size = DEFAULT_SIZE,
-	color = Colors.text.grey,
-}: SlidersProps) {
+	color = colors.gray,
+}: IconProps) {
 	return (
 		<Svg
 			width={size}
@@ -28,9 +22,9 @@ export function Sliders({
 			<Line x1='4' y1='6' x2='20' y2='6' />
 			<Line x1='4' y1='12' x2='20' y2='12' />
 			<Line x1='4' y1='18' x2='20' y2='18' />
-			<Circle cx='15' cy='6' r='2' fill={Colors.primary.soft} />
-			<Circle cx='9' cy='12' r='2' fill={Colors.primary.soft} />
-			<Circle cx='15' cy='18' r='2' fill={Colors.primary.soft} />
+			<Circle cx='15' cy='6' r='2' fill={colors.soft} />
+			<Circle cx='9' cy='12' r='2' fill={colors.soft} />
+			<Circle cx='15' cy='18' r='2' fill={colors.soft} />
 		</Svg>
 	);
 }

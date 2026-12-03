@@ -1,10 +1,8 @@
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { Pagination } from '@/shared/ui/pagination';
-
 import { CardNextButton } from './card-next-button';
 
 type CardProps = PropsWithChildren<{
@@ -51,25 +49,25 @@ const styles = StyleSheet.create({
 		gap: 40,
 		padding: 32,
 		borderRadius: 32,
-		backgroundColor: Colors.text.black,
+		backgroundColor: colors.black,
 	},
 	header: {
 		gap: 14,
 	},
 	title: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 18,
 		lineHeight: 29,
-		color: Colors.text.white,
+		color: colors.white,
 		textAlign: 'center',
 	},
 	description: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 14,
 		lineHeight: 17,
-		color: Colors.text.grey,
+		color: colors.gray,
 		textAlign: 'center',
 	},
 	footer: {

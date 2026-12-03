@@ -6,9 +6,7 @@ import {
 	useMovieGenres,
 	usePopularMovies,
 } from '@/entities/movie';
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
-
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { CardSeparator } from './card-separator';
 
 const LIST_MIN_HEIGHT = 231;
@@ -27,7 +25,7 @@ export function PopularMovies({ genreId }: PopularMoviesProps) {
 	if (isPending) {
 		return (
 			<View style={styles.state}>
-				<ActivityIndicator color={Colors.primary.blue} />
+				<ActivityIndicator color={colors.blueAccent} />
 			</View>
 		);
 	}
@@ -80,8 +78,8 @@ const styles = StyleSheet.create({
 	},
 	message: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 14,
-		color: Colors.text.grey,
+		color: colors.gray,
 	},
 });

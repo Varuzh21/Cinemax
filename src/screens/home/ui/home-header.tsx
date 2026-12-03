@@ -2,9 +2,8 @@ import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useCurrentUser } from '@/features/auth';
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
 import { Heart } from '@/shared/icon';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 
 const AVATAR_SIZE = 40;
 const FAVORITES_BUTTON_SIZE = 32;
@@ -58,22 +57,22 @@ const styles = StyleSheet.create({
 		width: AVATAR_SIZE,
 		height: AVATAR_SIZE,
 		borderRadius: AVATAR_SIZE / 2,
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 	texts: {
 		gap: 4,
 	},
 	greeting: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 16,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	subtitle: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 12,
-		color: Colors.text.grey,
+		color: colors.gray,
 	},
 	favoritesButton: {
 		width: FAVORITES_BUTTON_SIZE,
@@ -81,6 +80,6 @@ const styles = StyleSheet.create({
 		borderRadius: 12,
 		alignItems: 'center',
 		justifyContent: 'center',
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 });

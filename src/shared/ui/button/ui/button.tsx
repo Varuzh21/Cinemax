@@ -7,9 +7,7 @@ import {
 	Text,
 	type ViewStyle,
 } from 'react-native';
-
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 
 const PRESSED_OPACITY = 0.7;
 const DISABLED_OPACITY = 0.5;
@@ -47,7 +45,7 @@ export function Button({
 			{...props}
 		>
 			{isLoading ? (
-				<ActivityIndicator color={Colors.text.white} />
+				<ActivityIndicator color={colors.white} />
 			) : (
 				<Text style={styles.title}>{title}</Text>
 			)}
@@ -62,7 +60,7 @@ const styles = StyleSheet.create({
 		minHeight: 56,
 		paddingHorizontal: 24,
 		borderRadius: 32,
-		backgroundColor: Colors.primary.blue,
+		backgroundColor: colors.blueAccent,
 	},
 	pressed: {
 		opacity: PRESSED_OPACITY,
@@ -72,8 +70,8 @@ const styles = StyleSheet.create({
 	},
 	title: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 16,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 });

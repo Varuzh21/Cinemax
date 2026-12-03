@@ -2,8 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { useSignIn } from '../model/use-sign-in';
@@ -108,18 +107,18 @@ const styles = StyleSheet.create({
 	forgotPassword: {
 		alignSelf: 'flex-end',
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 12,
-		color: Colors.primary.blue,
+		color: colors.blueAccent,
 	},
 	actions: {
 		gap: 12,
 	},
 	serverError: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 12,
-		color: Colors.secondary.red,
+		color: colors.red,
 		textAlign: 'center',
 	},
 });

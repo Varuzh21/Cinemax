@@ -2,9 +2,7 @@ import { FlashList } from '@shopify/flash-list';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { useMovieGenres } from '@/entities/movie';
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
-
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { ChipSeparator } from './chip-separator';
 
 type Category = {
@@ -63,15 +61,15 @@ const styles = StyleSheet.create({
 		borderRadius: 8,
 	},
 	selectedChip: {
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 	label: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 12,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	selectedLabel: {
-		color: Colors.primary.blue,
+		color: colors.blueAccent,
 	},
 });

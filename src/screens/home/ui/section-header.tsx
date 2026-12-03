@@ -1,7 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 
 type SectionHeaderProps = {
 	title: string;
@@ -26,14 +24,14 @@ const styles = StyleSheet.create({
 	},
 	title: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 16,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	action: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 14,
-		color: Colors.primary.blue,
+		color: colors.blueAccent,
 	},
 });

@@ -9,9 +9,8 @@ import {
 	View,
 } from 'react-native';
 
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
 import { Eye, EyeOff } from '@/shared/icon';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 
 const FIELD_HEIGHT = 52;
 const LABEL_LINE_HEIGHT = 16;
@@ -26,7 +25,7 @@ interface InputProps extends TextInputProps {
 
 export function Input({
 	label,
-	labelBackgroundColor = Colors.text.black,
+	labelBackgroundColor = colors.black,
 	error,
 	secureTextEntry,
 	style,
@@ -44,7 +43,7 @@ export function Input({
 				<View style={[styles.field, hasError && styles.fieldError]}>
 					<TextInput
 						accessibilityLabel={label}
-						placeholderTextColor={Colors.text.grey}
+						placeholderTextColor={colors.gray}
 						secureTextEntry={isTextHidden}
 						style={[styles.input, style]}
 						{...props}
@@ -99,19 +98,19 @@ const styles = StyleSheet.create({
 		height: FIELD_HEIGHT,
 		paddingHorizontal: 16,
 		borderWidth: 1,
-		borderColor: Colors.primary.soft,
+		borderColor: colors.soft,
 		borderRadius: FIELD_HEIGHT / 2,
 	},
 	fieldError: {
-		borderColor: Colors.secondary.red,
+		borderColor: colors.red,
 	},
 	input: {
 		flex: 1,
 		height: '100%',
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 14,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	label: {
 		position: 'absolute',
@@ -121,16 +120,16 @@ const styles = StyleSheet.create({
 	},
 	labelText: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 12,
 		lineHeight: LABEL_LINE_HEIGHT,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	error: {
 		paddingHorizontal: 16,
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 12,
-		color: Colors.secondary.red,
+		color: colors.red,
 	},
 });

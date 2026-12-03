@@ -1,8 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-
-import { Colors } from '@/shared/config/theme';
 import { ChevronRight } from '@/shared/icon';
+import { colors } from '@/shared/theme';
 
 import { buildRoundedSquarePath } from '../lib/build-rounded-square-path';
 
@@ -42,13 +41,13 @@ export function CardNextButton({
 			<Svg width={RING_SIZE} height={RING_SIZE} style={StyleSheet.absoluteFill}>
 				<Path
 					d={RING_PATH}
-					stroke={Colors.primary.soft}
+					stroke={colors.soft}
 					strokeWidth={RING_STROKE_WIDTH}
 					fill='none'
 				/>
 				<Path
 					d={RING_PATH}
-					stroke={Colors.primary.blue}
+					stroke={colors.blueAccent}
 					strokeWidth={RING_STROKE_WIDTH}
 					strokeDasharray={[progressLength, RING_PERIMETER]}
 					strokeLinecap='round'
@@ -62,7 +61,7 @@ export function CardNextButton({
 				onPress={onPress}
 				style={({ pressed }) => [styles.button, pressed && styles.pressed]}
 			>
-				<ChevronRight color={Colors.primary.dark} />
+				<ChevronRight color={colors.black} />
 			</Pressable>
 		</View>
 	);
@@ -81,7 +80,7 @@ const styles = StyleSheet.create({
 		borderRadius: 16,
 		alignItems: 'center',
 		justifyContent: 'center',
-		backgroundColor: Colors.primary.blue,
+		backgroundColor: colors.blueAccent,
 	},
 	pressed: {
 		opacity: PRESSED_OPACITY,

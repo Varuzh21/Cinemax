@@ -1,30 +1,31 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { SignInForm } from '@/features/auth';
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { KeyboardScrollView } from '@/shared/ui/keyboard-scroll-view';
 import { ThemedView } from '@/shared/ui/themed-view';
 import { Wrapper } from '@/shared/ui/wrapper';
-
 import { SignInHeader } from './sign-in-header';
 
 export function SignInScreen() {
 	return (
 		<ThemedView>
-			<Wrapper style={styles.content}>
-				<SignInHeader title='Login' />
+			<KeyboardScrollView>
+				<Wrapper style={styles.content}>
+					<SignInHeader title='Login' />
 
-				<View style={styles.body}>
-					<View style={styles.greeting}>
-						<Text style={styles.title}>Hi there</Text>
-						<Text style={styles.subtitle}>
-							Welcome back! Please enter{'\n'}your details.
-						</Text>
+					<View style={styles.body}>
+						<View style={styles.greeting}>
+							<Text style={styles.title}>Hi there</Text>
+							<Text style={styles.subtitle}>
+								Welcome back! Please enter{'\n'}your details.
+							</Text>
+						</View>
+
+						<SignInForm />
 					</View>
-
-					<SignInForm />
-				</View>
-			</Wrapper>
+				</Wrapper>
+			</KeyboardScrollView>
 		</ThemedView>
 	);
 }
@@ -44,16 +45,16 @@ const styles = StyleSheet.create({
 	},
 	title: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 24,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	subtitle: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 12,
 		lineHeight: 16,
-		color: Colors.text.white,
+		color: colors.white,
 		textAlign: 'center',
 	},
 });

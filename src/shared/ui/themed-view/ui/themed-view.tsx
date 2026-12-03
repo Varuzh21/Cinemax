@@ -5,7 +5,7 @@ import {
 	type SafeAreaViewProps,
 } from 'react-native-safe-area-context';
 
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
 
 export function ThemedView({ style, ...props }: SafeAreaViewProps) {
 	return <SafeAreaView style={[styles.container, style]} {...props} />;
@@ -14,6 +14,6 @@ export function ThemedView({ style, ...props }: SafeAreaViewProps) {
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		backgroundColor: Colors.text.black,
+		backgroundColor: colors.black,
 	},
 });

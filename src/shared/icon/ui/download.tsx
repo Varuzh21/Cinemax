@@ -1,19 +1,13 @@
-import type { ColorValue } from 'react-native';
 import Svg, { Line, Path, Polyline } from 'react-native-svg';
-
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
+import type { IconProps } from './types';
 
 const DEFAULT_SIZE = 24;
 
-type DownloadProps = {
-	size?: number;
-	color?: ColorValue;
-};
-
 export function Download({
 	size = DEFAULT_SIZE,
-	color = Colors.text.grey,
-}: DownloadProps) {
+	color = colors.gray,
+}: IconProps) {
 	return (
 		<Svg
 			width={size}

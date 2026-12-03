@@ -1,19 +1,10 @@
-import type { ColorValue } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
+import type { IconProps } from './types.ts';
 
 const DEFAULT_SIZE = 24;
 
-type HeartProps = {
-	size?: number;
-	color?: ColorValue;
-};
-
-export function Heart({
-	size = DEFAULT_SIZE,
-	color = Colors.text.grey,
-}: HeartProps) {
+export function Heart({ size = DEFAULT_SIZE, color = colors.gray }: IconProps) {
 	return (
 		<Svg width={size} height={size} viewBox='0 0 24 24'>
 			<Path

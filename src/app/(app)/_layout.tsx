@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router/js-tabs';
-import { Colors } from '@/shared/config/theme';
 import { Download, Home, Search, User } from '@/shared/icon';
+import { colors } from '@/shared/theme';
 import { TabBar } from '@/widgets/tab-bar';
 
 export const unstable_settings = {
@@ -14,7 +14,7 @@ export default function AppLayout() {
 			tabBar={props => <TabBar {...props} />}
 			screenOptions={{
 				headerShown: false,
-				sceneStyle: { backgroundColor: Colors.primary.dark },
+				sceneStyle: { backgroundColor: colors.darkGrey },
 			}}
 		>
 			<Tabs.Screen

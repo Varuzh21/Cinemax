@@ -1,21 +1,19 @@
 import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { FONT_FAMILY } from '@/shared/config/fonts';
-import { Colors, FontWeights } from '@/shared/config/theme';
 import {
 	AppleLogo,
 	CinemaxLogo,
 	FacebookLogo,
 	GoogleLogo,
 } from '@/shared/icon';
+import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
 import { Button } from '@/shared/ui/button';
 import { ThemedView } from '@/shared/ui/themed-view';
 import { Wrapper } from '@/shared/ui/wrapper';
-
 import { SocialButton } from './social-button';
 
-export function Welcome() {
+export function WelcomeScreen() {
 	return (
 		<ThemedView>
 			<Wrapper style={styles.content}>
@@ -50,12 +48,12 @@ export function Welcome() {
 						<View style={styles.socialButtons}>
 							<SocialButton
 								accessibilityLabel='Sign up with Google'
-								backgroundColor={Colors.text.white_grey}
+								backgroundColor={colors.whiteGrey}
 								icon={<GoogleLogo />}
 							/>
 							<SocialButton
 								accessibilityLabel='Sign up with Apple'
-								backgroundColor={Colors.primary.soft}
+								backgroundColor={colors.soft}
 								icon={<AppleLogo />}
 							/>
 							<SocialButton
@@ -87,16 +85,16 @@ const styles = StyleSheet.create({
 	},
 	title: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 28,
-		color: Colors.text.white,
+		color: colors.white,
 	},
 	subtitle: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.semiBold,
+		fontWeight: fontWeights.semiBold,
 		fontSize: 14,
 		lineHeight: 17,
-		color: Colors.text.grey,
+		color: colors.gray,
 		textAlign: 'center',
 	},
 	actions: {
@@ -107,14 +105,14 @@ const styles = StyleSheet.create({
 	},
 	loginText: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 14,
-		color: Colors.text.grey,
+		color: colors.gray,
 		textAlign: 'center',
 	},
 	loginLink: {
-		fontWeight: FontWeights.semiBold,
-		color: Colors.primary.blue,
+		fontWeight: fontWeights.semiBold,
+		color: colors.blueAccent,
 	},
 	socialSection: {
 		gap: 40,
@@ -128,13 +126,13 @@ const styles = StyleSheet.create({
 	dividerLine: {
 		width: 100,
 		height: 1,
-		backgroundColor: Colors.primary.soft,
+		backgroundColor: colors.soft,
 	},
 	dividerText: {
 		fontFamily: FONT_FAMILY,
-		fontWeight: FontWeights.medium,
+		fontWeight: fontWeights.medium,
 		fontSize: 14,
-		color: Colors.text.grey,
+		color: colors.gray,
 	},
 	socialButtons: {
 		flexDirection: 'row',

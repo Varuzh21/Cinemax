@@ -1,19 +1,13 @@
-import type { ColorValue } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
+import type { IconProps } from './types';
 
 const DEFAULT_SIZE = 88;
 
-type CinemaxLogoProps = {
-	size?: number;
-	color?: ColorValue;
-};
-
 export function CinemaxLogo({
 	size = DEFAULT_SIZE,
-	color = Colors.primary.blue,
-}: CinemaxLogoProps) {
+	color = colors.blueAccent,
+}: IconProps) {
 	return (
 		<Svg width={size} height={size} viewBox='0 0 88 88' fill='none'>
 			<Path

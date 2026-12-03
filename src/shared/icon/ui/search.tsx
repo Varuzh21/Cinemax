@@ -1,19 +1,13 @@
-import type { ColorValue } from 'react-native';
 import Svg, { Circle, Line } from 'react-native-svg';
-
-import { Colors } from '@/shared/config/theme';
+import { colors } from '@/shared/theme';
+import type { IconProps } from './types.ts';
 
 const DEFAULT_SIZE = 24;
 
-type SearchProps = {
-	size?: number;
-	color?: ColorValue;
-};
-
 export function Search({
 	size = DEFAULT_SIZE,
-	color = Colors.text.grey,
-}: SearchProps) {
+	color = colors.gray,
+}: IconProps) {
 	return (
 		<Svg
 			width={size}
