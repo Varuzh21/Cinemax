@@ -1,38 +1,17 @@
-import { QueryClientProvider } from '@tanstack/react-query';
-
-import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { StyleSheet } from 'react-native';
+
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { SessionProvider, useSession } from '@/entities/session';
+import { useSession } from '@/entities/session';
 
 import { useIsOnboarded } from '@/features/onboarding';
 
-import { queryClient } from '@/shared/api';
-import { FONT_SOURCES } from '@/shared/config/fonts';
-import { STACK_SCREEN_OPTIONS } from '@/shared/config/navigation';
+import { AppProviders } from '@/providers';
 
-export default function RootLayout() {
-	const [isFontsLoaded, fontError] = useFonts(FONT_SOURCES);
+import { STACK_SCREEN_OPTIONS } from '@/shared/constants/navigation';
 
-	const isReady = isFontsLoaded || fontError !== null;
-
-	if (!isReady) {
-		return null;
-	}
-
-	return (
-		<GestureHandlerRootView style={styles.root}>
-			<QueryClientProvider client={queryClient}>
-				<SessionProvider>
-					<RootNavigator />
-				</SessionProvider>
-			</QueryClientProvider>
-		</GestureHandlerRootView>
-	);
-}
+SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
 	const { isSignedIn } = useSession();
@@ -60,8 +39,12 @@ function RootNavigator() {
 	);
 }
 
-const styles = StyleSheet.create({
-	root: {
-		flex: 1,
-	},
-});
+export default function RootLayout() {
+	return (
+		<GestureHandlerRootView style={{ flex: 1 }}>
+			<AppProviders>
+				<RootNavigator />
+			</AppProviders>
+		</GestureHandlerRootView>
+	);
+}
