@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { STACK_SCREEN_OPTIONS } from '@/shared/config/navigation';
+import { STACK_SCREEN_OPTIONS } from '@/shared/constants/navigation';
 
 export const unstable_settings = {
 	anchor: 'index',
