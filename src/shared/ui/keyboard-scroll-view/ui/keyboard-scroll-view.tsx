@@ -18,6 +18,7 @@ export function KeyboardScrollView({
 	return (
 		<KeyboardAvoidingView behavior={KEYBOARD_BEHAVIOR} style={styles.container}>
 			<ScrollView
+				alwaysBounceVertical={false}
 				keyboardShouldPersistTaps='handled'
 				keyboardDismissMode='on-drag'
 				showsVerticalScrollIndicator={false}

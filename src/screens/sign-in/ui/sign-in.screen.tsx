@@ -10,7 +10,7 @@ import { SignInHeader } from './sign-in-header';
 export function SignInScreen() {
 	return (
 		<Screen>
-			<KeyboardScrollView>
+			<KeyboardScrollView automaticallyAdjustKeyboardInsets>
 				<Wrapper style={styles.content}>
 					<SignInHeader title='Login' />
 
