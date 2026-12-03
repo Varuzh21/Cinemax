@@ -2,22 +2,10 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { getImageUrl, type Movie } from '@/entities/movie';
+import { formatReleaseDate } from '@/screens/home/lib/release-date';
 import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 
 const CARD_OVERLAY = 'rgba(0, 0, 0, 0.3)';
-
-const releaseDateFormat = new Intl.DateTimeFormat('en-US', {
-	month: 'long',
-	day: 'numeric',
-	year: 'numeric',
-	timeZone: 'UTC',
-});
-
-function formatReleaseDate(releaseDate: string | null) {
-	if (!releaseDate) return null;
-
-	return `On ${releaseDateFormat.format(new Date(releaseDate))}`;
-}
 
 type FeaturedCardProps = {
 	movie: Movie;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
 	ActivityIndicator,
 	StyleSheet,
@@ -6,9 +6,12 @@ import {
 	useWindowDimensions,
 	View,
 } from 'react-native';
-import { Carousel } from 'react-native-reanimated-carousel';
+import {
+	Carousel,
+	type CarouselRenderItem,
+} from 'react-native-reanimated-carousel';
 
-import { useNowPlayingMovies } from '@/entities/movie';
+import { type Movie, useNowPlayingMovies } from '@/entities/movie';
 import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 import { Pagination } from '@/shared/ui/pagination';
 import { FeaturedCard } from './featured-card';
@@ -30,6 +33,15 @@ export function FeaturedCarousel() {
 	const neighbourOffset =
 		width - (cardWidth * (1 + ADJACENT_SCALE)) / 2 - CARD_GAP;
 	const movies = data?.movies.slice(0, FEATURED_COUNT) ?? [];
+
+	const renderItem = useCallback<CarouselRenderItem<Movie>>(
+		({ item }) => (
+			<View style={styles.page}>
+				<FeaturedCard movie={item} width={cardWidth} height={cardHeight} />
+			</View>
+		),
+		[cardWidth, cardHeight],
+	);
 
 	if (isPending) {
 		return (
@@ -53,12 +65,7 @@ export function FeaturedCarousel() {
 				loop
 				autoplay
 				data={movies}
-				keyExtractor={movie => String(movie.id)}
-				renderItem={({ item }) => (
-					<View style={styles.page}>
-						<FeaturedCard movie={item} width={cardWidth} height={cardHeight} />
-					</View>
-				)}
+				renderItem={renderItem}
 				style={{ width, height: cardHeight }}
 				layout={{
 					type: 'parallax',

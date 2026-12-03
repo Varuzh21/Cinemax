@@ -1,6 +1,6 @@
-import { FlashList } from '@shopify/flash-list';
+import { FlashList, type ListRenderItem } from '@shopify/flash-list';
+import { useCallback, useMemo } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
-
 import { useMovieGenres } from '@/entities/movie';
 import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 import { ChipSeparator } from './chip-separator';
@@ -20,29 +20,38 @@ type CategoriesProps = {
 export function Categories({ selectedGenreId, onSelect }: CategoriesProps) {
 	const { data: genres = [] } = useMovieGenres();
 
-	const categories: Category[] = [ALL_CATEGORY, ...genres];
+	const categories = useMemo<Category[]>(
+		() => [ALL_CATEGORY, ...(genres ?? [])],
+		[genres],
+	);
+
+	const renderItem = useCallback<ListRenderItem<Category>>(
+		({ item }) => {
+			const isSelected = item.id === selectedGenreId;
+
+			return (
+				<Pressable
+					accessibilityRole='button'
+					accessibilityState={{ selected: isSelected }}
+					onPress={() => onSelect(item.id)}
+					style={[styles.chip, isSelected && styles.selectedChip]}
+				>
+					<Text style={[styles.label, isSelected && styles.selectedLabel]}>
+						{item.name}
+					</Text>
+				</Pressable>
+			);
+		},
+		[selectedGenreId, onSelect],
+	);
 
 	return (
 		<FlashList
 			horizontal
 			data={categories}
+			extraData={selectedGenreId}
 			keyExtractor={category => String(category.id ?? 'all')}
-			renderItem={({ item }) => {
-				const isSelected = item.id === selectedGenreId;
-
-				return (
-					<Pressable
-						accessibilityRole='button'
-						accessibilityState={{ selected: isSelected }}
-						onPress={() => onSelect(item.id)}
-						style={[styles.chip, isSelected && styles.selectedChip]}
-					>
-						<Text style={[styles.label, isSelected && styles.selectedLabel]}>
-							{item.name}
-						</Text>
-					</Pressable>
-				);
-			}}
+			renderItem={renderItem}
 			ItemSeparatorComponent={ChipSeparator}
 			showsHorizontalScrollIndicator={false}
 			contentContainerStyle={styles.list}
