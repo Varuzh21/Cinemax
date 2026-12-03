@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ChevronLeft } from '@/shared/icon';
-import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 
 const BACK_BUTTON_SIZE = 32;
 const BACK_ICON_SIZE = 24;
@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
 	backButton: {
 		width: BACK_BUTTON_SIZE,
 		height: BACK_BUTTON_SIZE,
-		borderRadius: 12,
+		borderRadius: radius.xxl,
 		alignItems: 'center',
 		justifyContent: 'center',
 		backgroundColor: colors.soft,

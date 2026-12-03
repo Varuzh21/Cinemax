@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { getImageUrl, type Movie } from '@/entities/movie';
-import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 
 const CARD_OVERLAY = 'rgba(0, 0, 0, 0.3)';
 
@@ -50,7 +50,7 @@ export function FeaturedCard({ movie, width, height }: FeaturedCardProps) {
 const styles = StyleSheet.create({
 	card: {
 		overflow: 'hidden',
-		borderRadius: 16,
+		borderRadius: radius.lg,
 		backgroundColor: colors.soft,
 	},
 	overlay: {

@@ -2,7 +2,7 @@ import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 
 const ICON_SIZE = 24;
 const BAR_VERTICAL_PADDING = 12;
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
 		gap: 8,
 		height: 40,
 		paddingHorizontal: 12,
-		borderRadius: 16,
+		borderRadius: radius.lg,
 	},
 	focusedTab: {
 		paddingHorizontal: 16,

@@ -7,7 +7,7 @@ import {
 	Text,
 	type ViewStyle,
 } from 'react-native';
-import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 
 const PRESSED_OPACITY = 0.7;
 const DISABLED_OPACITY = 0.5;
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
 		justifyContent: 'center',
 		minHeight: 56,
 		paddingHorizontal: 24,
-		borderRadius: 32,
+		borderRadius: radius.xxl,
 		backgroundColor: colors.blueAccent,
 	},
 	pressed: {

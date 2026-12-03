@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { ChevronRight } from '@/shared/icon';
-import { colors } from '@/shared/theme';
+import { colors, radius } from '@/shared/theme';
 
 import { buildRoundedSquarePath } from '../lib/build-rounded-square-path';
 
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
 	button: {
 		width: BUTTON_SIZE,
 		height: BUTTON_SIZE,
-		borderRadius: 16,
+		borderRadius: radius.lg,
 		alignItems: 'center',
 		justifyContent: 'center',
 		backgroundColor: colors.blueAccent,

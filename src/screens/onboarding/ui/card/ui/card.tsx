@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 import { Pagination } from '@/shared/ui/pagination';
 import { CardNextButton } from './card-next-button';
 
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
 	container: {
 		gap: 40,
 		padding: 32,
-		borderRadius: 32,
+		borderRadius: radius.xxl,
 		backgroundColor: colors.black,
 	},
 	header: {

@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { type ComponentRef, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Star } from '@/shared/icon';
-import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 import { getImageUrl } from '../lib/get-image-url';
 import type { Movie } from '../schema/movie';
 
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
 	card: {
 		width: CARD_WIDTH,
 		overflow: 'hidden',
-		borderRadius: 12,
+		borderRadius: radius.md,
 		backgroundColor: colors.soft,
 	},
 	poster: {
@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
 		gap: 4,
 		paddingHorizontal: 8,
 		paddingVertical: 4,
-		borderRadius: 8,
+		borderRadius: radius.sm,
 		overflow: 'hidden',
 		backgroundColor: BADGE_TINT,
 	},

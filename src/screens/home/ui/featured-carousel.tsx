@@ -9,7 +9,7 @@ import {
 import { Carousel } from 'react-native-reanimated-carousel';
 
 import { useNowPlayingMovies } from '@/entities/movie';
-import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 import { Pagination } from '@/shared/ui/pagination';
 import { FeaturedCard } from './featured-card';
 
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
 		alignItems: 'center',
 		justifyContent: 'center',
 		marginHorizontal: SIDE_INSET,
-		borderRadius: 16,
+		borderRadius: radius.lg,
 		backgroundColor: colors.soft,
 	},
 	message: {

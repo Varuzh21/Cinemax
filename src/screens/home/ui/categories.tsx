@@ -2,7 +2,7 @@ import { FlashList } from '@shopify/flash-list';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { useMovieGenres } from '@/entities/movie';
-import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 import { ChipSeparator } from './chip-separator';
 
 type Category = {
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
 		justifyContent: 'center',
 		height: 32,
 		paddingHorizontal: 24,
-		borderRadius: 8,
+		borderRadius: radius.sm,
 	},
 	selectedChip: {
 		backgroundColor: colors.soft,

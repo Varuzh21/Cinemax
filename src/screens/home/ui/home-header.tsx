@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useCurrentUser } from '@/features/auth';
 import { Heart } from '@/shared/icon';
-import { colors, FONT_FAMILY, fontWeights } from '@/shared/theme';
+import { colors, FONT_FAMILY, fontWeights, radius } from '@/shared/theme';
 
 const AVATAR_SIZE = 40;
 const FAVORITES_BUTTON_SIZE = 32;
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
 	favoritesButton: {
 		width: FAVORITES_BUTTON_SIZE,
 		height: FAVORITES_BUTTON_SIZE,
-		borderRadius: 12,
+		borderRadius: radius.md,
 		alignItems: 'center',
 		justifyContent: 'center',
 		backgroundColor: colors.soft,
