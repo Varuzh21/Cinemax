@@ -4,7 +4,7 @@ const envSchema = z.object({
 	EXPO_PUBLIC_API_URL: z.url(),
 	EXPO_PUBLIC_APP_ENV: z
 		.enum(['development', 'production'])
-		.default('production'),
+		.default(__DEV__ ? 'development' : 'production'),
 });
 
 export const env = envSchema.parse({
